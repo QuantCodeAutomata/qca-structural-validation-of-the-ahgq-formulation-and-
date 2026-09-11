@@ -1,0 +1,122 @@
+{
+  "maturity_conditions": {
+    "claim": "D(0,q)=0 and A(0,q)=0",
+    "max_D_error": 0.0,
+    "max_A_error": 0.0,
+    "pass": true
+  },
+  "projective_vs_closedform": {
+    "claim": "D_proj (projective linearisation) == D_cf (closed form)",
+    "tau_vals": [
+      0.5,
+      1.0,
+      2.0
+    ],
+    "q_vals": [
+      0.5,
+      1.0,
+      1.5,
+      2.0
+    ],
+    "max_error": 4.440892098500626e-16,
+    "pass": "True"
+  },
+  "ode_residuals": {
+    "claim": "D and A satisfy their respective ODEs",
+    "max_riccati_residual": 1.734317717134596e-07,
+    "max_amplitude_residual": 5.590207428409659e-09,
+    "pass": "True"
+  },
+  "branch_continuity": {
+    "claim": "Continuous branches of d_q and log(E_tau) along contour",
+    "contour_c": -1.5,
+    "eta_max": 100.0,
+    "N": 500,
+    "min_abs_E": 3.2480106032931637,
+    "max_adjacent_jump_logE": 0.049482152573734194,
+    "pass": true
+  },
+  "sigma_nu_zero": {
+    "claim": "sigma_nu=0 linear Riccati D=(q^2+q)/(2kappa)*(1-exp(-kappa*tau))",
+    "max_error": 0.0,
+    "pass": true
+  },
+  "etau_diagnostics": {
+    "claim": "E_tau(q) stays away from zero for admissible contours",
+    "records": [
+      {
+        "c": -1.25,
+        "tau": 0.5,
+        "min_abs_E": 1.7795584103046425,
+        "admissible": true
+      },
+      {
+        "c": -1.25,
+        "tau": 1.0,
+        "min_abs_E": 3.1660092559764177,
+        "admissible": true
+      },
+      {
+        "c": -1.25,
+        "tau": 5.0,
+        "min_abs_E": 317.32037571900855,
+        "admissible": true
+      },
+      {
+        "c": -1.25,
+        "tau": 10.0,
+        "min_abs_E": 100615.48389420658,
+        "admissible": true
+      },
+      {
+        "c": -1.5,
+        "tau": 0.5,
+        "min_abs_E": 1.8048867720125839,
+        "admissible": true
+      },
+      {
+        "c": -1.5,
+        "tau": 1.0,
+        "min_abs_E": 3.252953701224017,
+        "admissible": true
+      },
+      {
+        "c": -1.5,
+        "tau": 5.0,
+        "min_abs_E": 360.209608628604,
+        "admissible": true
+      },
+      {
+        "c": -1.5,
+        "tau": 10.0,
+        "min_abs_E": 129333.13272084104,
+        "admissible": true
+      },
+      {
+        "c": -2.0,
+        "tau": 0.5,
+        "min_abs_E": 1.8549002752523105,
+        "admissible": true
+      },
+      {
+        "c": -2.0,
+        "tau": 1.0,
+        "min_abs_E": 3.4249709423644474,
+        "admissible": true
+      },
+      {
+        "c": -2.0,
+        "tau": 5.0,
+        "min_abs_E": 455.83875766106735,
+        "admissible": true
+      },
+      {
+        "c": -2.0,
+        "tau": 10.0,
+        "min_abs_E": 205842.9154817683,
+        "admissible": true
+      }
+    ],
+    "pass": true
+  }
+}

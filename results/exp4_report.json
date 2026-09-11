@@ -1,0 +1,99 @@
+{
+  "bs_generator": {
+    "claim": "Coord-polarised operator = BS log-price generator",
+    "residuals": {
+      "drift_x": 0.0,
+      "diff_xx": 0.0,
+      "discount": 0.0,
+      "drift_v": 0.0
+    },
+    "max_error": 0.0,
+    "pass": true,
+    "no_partial_v_confirmed": true
+  },
+  "linear_riccati": {
+    "claim": "Linear Riccati D = (q^2+q)/(2kappa)*(1-exp(-kappa*tau))",
+    "max_error": 0.0,
+    "pass": true
+  },
+  "bs_pricing": {
+    "claim": "Recomputed reduced pricing matches BS formula",
+    "max_error": 2.318145675417327e-12,
+    "pass": "True",
+    "scenarios": [
+      {
+        "T": 0.5,
+        "v_const": 0.01,
+        "bs_ref": 3.60649147721157,
+        "mp_price": 3.606491477213879,
+        "err": 2.3092638912203256e-12
+      },
+      {
+        "T": 0.5,
+        "v_const": 0.04,
+        "bs_ref": 6.3710279421674585,
+        "mp_price": 6.371027942169771,
+        "err": 2.312816604899126e-12
+      },
+      {
+        "T": 0.5,
+        "v_const": 0.09,
+        "bs_ref": 9.149398577659653,
+        "mp_price": 9.149398577661968,
+        "err": 2.3145929617385264e-12
+      },
+      {
+        "T": 1.0,
+        "v_const": 0.01,
+        "bs_ref": 5.58187715093873,
+        "mp_price": 5.581877150941033,
+        "err": 2.3030466422824247e-12
+      },
+      {
+        "T": 1.0,
+        "v_const": 0.04,
+        "bs_ref": 9.413403383853016,
+        "mp_price": 9.413403383855329,
+        "err": 2.312816604899126e-12
+      },
+      {
+        "T": 1.0,
+        "v_const": 0.09,
+        "bs_ref": 13.283308397880909,
+        "mp_price": 13.283308397883227,
+        "err": 2.318145675417327e-12
+      },
+      {
+        "T": 2.0,
+        "v_const": 0.01,
+        "bs_ref": 8.869156301212648,
+        "mp_price": 8.869156301214954,
+        "err": 2.305711177541525e-12
+      },
+      {
+        "T": 2.0,
+        "v_const": 0.04,
+        "bs_ref": 14.073636360337964,
+        "mp_price": 14.073636360340274,
+        "err": 2.3092638912203256e-12
+      },
+      {
+        "T": 2.0,
+        "v_const": 0.09,
+        "bs_ref": 19.38254929806086,
+        "mp_price": 19.38254929806317,
+        "err": 2.312816604899126e-12
+      }
+    ]
+  },
+  "naive_restriction": {
+    "claim": "Naive sigma_nu=0 restriction of Heston sectors != recomputed reduced decomposition",
+    "mismatch_Cs": "p_x**2*v/2",
+    "totals_agree": true,
+    "structural_mismatch_confirmed": true,
+    "naive_Cs_has_px_squared": true,
+    "recomputed_Cs_linear_only": true,
+    "notes": "The naive restriction of the Heston split at sigma_nu=0 leaves the kinetic term (1/2)*v*p_x^2 inside C_s. This keeps the stochastic sector active and D(tau,q) nonzero (satisfying a linear Riccati). The recomputed reduction moves (1/2)*v*p_x^2 into C_H, leaving C_s purely linear in momenta. When variance is frozen (v=theta, BS limit), the v-sector is eliminated entirely: D=0 and A_BS carries all information. Both decompositions give identical prices when v=theta, but the sector structure differs, with the naive split retaining non-trivial v-momentum.",
+    "pass": true
+  }
+}
